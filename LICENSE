@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Note: third-party components bundled with this project keep their own licenses:
-- Saira font: SIL Open Font License 1.1, see fonts/Saira-OFL.txt.
-- endfield.css and contour SVGs originate from the endfield-ui skill
-  (https://github.com/hhikr/endfield-ui-skill), whose author states its code,
-  templates, tokens and rules may be freely used.
