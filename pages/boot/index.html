@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MiniMax Code 启动</title>
+    <link rel="stylesheet" href="./endfield.css" />
+    <style>
+      @font-face {
+        font-family: "Saira Variable";
+        src: url("./fonts/Saira.ttf") format("truetype");
+        font-weight: 100 900;
+        font-stretch: 50% 125%;
+        font-style: normal;
+        font-display: block;
+      }
+
+      :root {
+        --ef-font-ui: "Saira Variable", "Saira", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+        --ef-font-text: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+        --boot-pad: clamp(1.25rem, 3.2vw, 2.75rem);
+        --boot-wordmark: clamp(3.4rem, 12.5vw, 12.5rem);
+      }
+
+      @property --p {
+        syntax: "<number>";
+        inherits: false;
+        initial-value: 0;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      body.ef {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        min-height: 0;
+        background: var(--ef-paper);
+        color: var(--ef-ink);
+      }
+
+      body.ef.is-out {
+        opacity: 0;
+        transition: opacity 280ms var(--ef-mech);
+      }
+
+      .boot-tri {
+        flex: none;
+      }
+
+      /* Top row: page name on the left, real date / clock / mode on the right. */
+      .boot-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem 2rem;
+        padding: 1.15rem var(--boot-pad) 0;
+      }
+
+      .boot-top .ef-eyebrow {
+        margin: 0;
+        color: var(--ef-ink);
+      }
+
+      .boot-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.15rem 0;
+        margin: 0;
+        color: var(--ef-ink-2);
+      }
+
+      .boot-meta > * + *::before {
+        content: "│";
+        margin: 0 0.7em;
+        color: var(--ef-rule);
+      }
+
+      /* Main block sits at the bottom-left: wordmark, stage, percentage, bar. */
+      .boot-main {
+        display: flex;
+        flex-direction: column;
+        margin-top: auto;
+        padding: clamp(1rem, 4vh, 3.5rem) var(--boot-pad) 0;
+        min-width: 0;
+      }
+
+      .boot-mark {
+        --ef-wordmark: var(--boot-wordmark);
+        margin: 0;
+        color: var(--ef-ink);
+      }
+
+      .boot-mark .solid,
+      .boot-mark .hollow {
+        display: block;
+        white-space: nowrap;
+      }
+
+      .boot-mark .hollow {
+        -webkit-text-stroke-width: 2px;
+      }
+
+      .boot-status {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 0.75rem 2rem;
+        margin-top: clamp(1.4rem, 4vh, 3rem);
+      }
+
+      .boot-stage {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        margin: 0;
+        min-width: 0;
+      }
+
+      .boot-stage .ef-eyebrow {
+        margin: 0;
+        color: var(--ef-ink-2);
+      }
+
+      .boot-stage strong {
+        font-family: var(--ef-font-ui);
+        font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+        font-stretch: var(--ef-wide);
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: 0;
+        color: var(--ef-ink);
+      }
+
+      .boot-pct {
+        display: flex;
+        align-items: baseline;
+        gap: 0.12em;
+        margin: 0;
+        font-family: var(--ef-font-ui);
+        font-stretch: var(--ef-wider);
+        font-size: clamp(3.2rem, 8vw, 6.75rem);
+        font-weight: 800;
+        line-height: 0.8;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+        color: var(--ef-ink);
+      }
+
+      .boot-pct small {
+        font-size: 0.26em;
+        font-weight: 700;
+        letter-spacing: 0;
+        font-stretch: var(--ef-wider);
+      }
+
+      .boot-progress {
+        --cells: 36;
+        margin: 1.15rem 0 0;
+      }
+
+      .boot-progress > i {
+        transition: --p 450ms var(--ef-mech);
+      }
+
+      .boot-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        padding: 0.85rem var(--boot-pad) clamp(1rem, 2.6vh, 1.9rem);
+      }
+
+      .boot-foot .ef-field {
+        margin: 0;
+        color: var(--ef-ink-2);
+      }
+
+      @media (max-width: 720px) {
+        .boot-top {
+          flex-direction: column;
+          gap: 0.4rem;
+        }
+
+        .boot-meta {
+          justify-content: flex-start;
+        }
+
+        .boot-status {
+          grid-template-columns: minmax(0, 1fr);
+          align-items: start;
+          gap: 0.9rem;
+        }
+
+        .boot-pct {
+          justify-self: start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body.ef.is-out,
+        .boot-progress > i {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="ef ef-contours">
+    <div class="ef-tri ef-in-sweep boot-tri" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <header class="boot-top ef-in-come" style="--i: 0">
+      <p class="ef-eyebrow slash">Startup</p>
+      <p class="ef-field boot-meta" aria-label="当前日期、时间与外观模式">
+        <time id="date">—</time>
+        <span id="clock">—</span>
+        <span id="mode">—</span>
+      </p>
+    </header>
+
+    <main class="boot-main">
+      <h1 class="ef-wordmark boot-mark" aria-label="MiniMax Code">
+        <span class="solid ef-in-drive">MINIMAX</span>
+        <span class="hollow ef-in-drive" style="animation-delay: 140ms" aria-hidden="true">CODE</span>
+      </h1>
+
+      <div class="boot-status ef-in-come" style="--i: 2">
+        <p class="boot-stage">
+          <span class="ef-eyebrow slash" id="stage-en">Starting</span>
+          <strong id="stage-zh">正在启动</strong>
+        </p>
+        <p class="boot-pct" aria-hidden="true"><span id="pct">000</span><small>%</small></p>
+      </div>
+
+      <div
+        class="ef-progress boot-progress ef-in-come"
+        style="--i: 4"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        aria-labelledby="stage-zh"
+      >
+        <i id="bar" style="--p: 0" aria-hidden="true"></i>
+      </div>
+    </main>
+
+    <footer class="boot-foot ef-in-come" style="--i: 5">
+      <p class="ef-field">终末地皮肤</p>
+      <p class="ef-field">按 Esc 跳过</p>
+    </footer>
+
+    <script>
+      (() => {
+        "use strict";
+
+        const host = window.mcodeAppearance;
+        const root = document.documentElement;
+        const body = document.body;
+        const dateEl = document.getElementById("date");
+        const clockEl = document.getElementById("clock");
+        const modeEl = document.getElementById("mode");
+        const stageEnEl = document.getElementById("stage-en");
+        const stageZhEl = document.getElementById("stage-zh");
+        const pctEl = document.getElementById("pct");
+        const barEl = document.getElementById("bar");
+        const progressEl = document.querySelector('[role="progressbar"]');
+
+        const STAGES = {
+          starting: { en: "Starting", zh: "正在启动" },
+          "runtime-ready": { en: "Runtime ready", zh: "运行时就绪" },
+          "interface-rendered": { en: "Interface rendered", zh: "界面已绘制" },
+          ready: { en: "Ready", zh: "就绪" },
+        };
+
+        let reducedMotion = false;
+        try {
+          reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        } catch (_) {}
+        let ready = false;
+        let dismissed = false;
+
+        const pad = (n, width) => String(n).padStart(width, "0");
+
+        const tickClock = () => {
+          const now = new Date();
+          dateEl.textContent =
+            now.getFullYear() + "." + pad(now.getMonth() + 1, 2) + "." + pad(now.getDate(), 2);
+          clockEl.textContent =
+            pad(now.getHours(), 2) + ":" + pad(now.getMinutes(), 2) + ":" + pad(now.getSeconds(), 2);
+        };
+
+        const applyMode = (mode) => {
+          if (mode === "dark" || mode === "light") {
+            root.dataset.theme = mode;
+            modeEl.textContent = mode === "dark" ? "深色" : "浅色";
+          }
+        };
+
+        const applyStage = (stage) => {
+          const s = STAGES[stage] || STAGES.starting;
+          stageEnEl.textContent = s.en;
+          stageZhEl.textContent = s.zh;
+        };
+
+        const applyProgress = (value) => {
+          if (typeof value !== "number" || !Number.isFinite(value)) return;
+          const v = Math.max(0, Math.min(1, value));
+          const pct = Math.round(v * 100);
+          pctEl.textContent = pad(pct, 3);
+          barEl.style.setProperty("--p", String(v));
+          progressEl.setAttribute("aria-valuenow", String(pct));
+        };
+
+        const dismiss = () => {
+          if (dismissed) return;
+          dismissed = true;
+          const leave = () => {
+            if (host && typeof host.dismiss === "function") {
+              try {
+                Promise.resolve(host.dismiss()).catch(() => {});
+              } catch (_) {}
+            }
+          };
+          if (reducedMotion) {
+            leave();
+            return;
+          }
+          body.classList.add("is-out");
+          window.setTimeout(leave, 300);
+        };
+
+        const handleReady = () => {
+          if (ready) return;
+          ready = true;
+          applyStage("ready");
+          applyProgress(1);
+          window.setTimeout(dismiss, reducedMotion ? 0 : 460);
+        };
+
+        const handleProgress = (progress) => {
+          if (!progress) return;
+          if (typeof progress.stage === "string") applyStage(progress.stage);
+          if (typeof progress.value === "number") applyProgress(progress.value);
+          if (progress.stage === "ready") applyProgress(1);
+        };
+
+        const handleAppearance = (appearance) => {
+          if (!appearance) return;
+          if (appearance.mode) applyMode(appearance.mode);
+          if (appearance.reducedMotion === true) reducedMotion = true;
+          if (appearance.reducedMotion === false) {
+            try {
+              reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            } catch (_) {}
+          }
+        };
+
+        tickClock();
+        window.setInterval(tickClock, 1000);
+
+        if (host) {
+          try {
+            if (typeof host.getAppearance === "function") {
+              Promise.resolve(host.getAppearance()).then(handleAppearance).catch(() => {});
+            }
+            if (typeof host.onAppearanceChanged === "function") {
+              host.onAppearanceChanged(handleAppearance);
+            }
+            if (typeof host.onProgress === "function") {
+              host.onProgress(handleProgress);
+            }
+            if (typeof host.onReady === "function") {
+              host.onReady(handleReady);
+            }
+          } catch (_) {}
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    {
+      "id": "endfield",
+      "label": "终末地 · 纸墨",
+      "description": "纸面加墨色的终末地风味界面：直角、细线分区，强调色黄只做填充；浅色与深色各一套配色。",
+      "preview": {
+        "canvas": "#F4F4F2",
+        "surface": "#FFFFFF",
+        "accent": "#FFFA00",
+        "text": "#161616"
+      },
+      "modes": {
+        "light": {
+          "colors": {
+            "bg_default_primary": "#F4F4F2",
+            "bg_default_primary_elevated": "#FFFFFF",
+            "bg_default_secondary": "#ECECE8",
+            "bg_default_secondary_elevated": "#FCFCFA",
+            "bg_default_tertiary": "#E6E6E2",
+            "bg_default_tertiary_elevated": "#F7F7F4",
+            "bg_default_scrim": "#E4E4E0F0",
+            "bg_grouped_primary": "#EDEDEA",
+            "bg_grouped_primary_elevated": "#F9F9F7",
+            "bg_grouped_secondary": "#FBFBF9",
+            "bg_grouped_secondary_elevated": "#FFFFFF",
+            "bg_grouped_tertiary": "#E8E8E4",
+            "bg_grouped_tertiary_elevated": "#F5F5F2",
+            "bg_interaction_accent_focus_blue": "#161616",
+            "bg_interaction_accent_focus_highlight": "#FFFA00",
+            "bg_interaction_primary_default": "#161616",
+            "bg_interaction_primary_hover": "#2E2E2B",
+            "bg_interaction_primary_press": "#000000",
+            "bg_interaction_primary_selected": "#161616",
+            "bg_interaction_secondary_default": "#1616160F",
+            "bg_interaction_secondary_hover": "#1616161A",
+            "bg_interaction_secondary_press": "#16161626",
+            "bg_interaction_secondary_selected": "#FFFA00",
+            "bg_interaction_tertiary_hover": "#1616160A",
+            "bg_interaction_tertiary_press": "#16161614",
+            "bg_interaction_tertiary_selected": "#FFFA00",
+            "bg_status_blue": "#FFF7B0",
+            "border_accent": "#161616",
+            "border_default": "#16161624",
+            "border_heavy": "#161616D9",
+            "border_light": "#16161612",
+            "icon_default_accent": "#161616",
+            "icon_interaction_accent_accent": "#161616",
+            "icon_default_inverted": "#FFFFFF",
+            "icon_default_primary": "#161616",
+            "icon_default_secondary": "#5C5C5C",
+            "icon_default_tertiary": "#8C8C86",
+            "text_default_accent": "#161616",
+            "text_default_inverted": "#FFFFFF",
+            "text_default_primary": "#161616",
+            "text_default_secondary": "#5C5C5C",
+            "text_default_tertiary": "#6E6E68",
+            "text_label_accent_default": "#161616",
+            "text_label_accent_hover": "#000000",
+            "text_label_accent_inactive": "#9A9A93",
+            "text_label_accent_press": "#333331",
+            "utility_scrollbar": "#1616165C"
+          },
+          "code": {
+            "default": "#161616",
+            "muted": "#6E6E68",
+            "comment": "#6E6E68",
+            "keyword": "#8A2E5E",
+            "string": "#276B4B",
+            "function": "#1F4F7F",
+            "type": "#7A4A12",
+            "property": "#8A4B1F",
+            "number": "#1F6B6B"
+          },
+          "backdrop": {
+            "base": "#F4F4F2",
+            "glowPrimary": "#FFFFFF",
+            "glowSecondary": "#E9E9E4"
+          }
+        },
+        "dark": {
+          "colors": {
+            "bg_default_primary": "#191919",
+            "bg_default_primary_elevated": "#222222",
+            "bg_default_secondary": "#202020",
+            "bg_default_secondary_elevated": "#262626",
+            "bg_default_tertiary": "#242424",
+            "bg_default_tertiary_elevated": "#2A2A2A",
+            "bg_default_scrim": "#101010F2",
+            "bg_grouped_primary": "#1D1D1D",
+            "bg_grouped_primary_elevated": "#262626",
+            "bg_grouped_secondary": "#212121",
+            "bg_grouped_secondary_elevated": "#282828",
+            "bg_grouped_tertiary": "#262626",
+            "bg_grouped_tertiary_elevated": "#2D2D2D",
+            "bg_interaction_accent_focus_blue": "#FFFA00",
+            "bg_interaction_accent_focus_highlight": "#FFFA0026",
+            "bg_interaction_primary_default": "#EDEDED",
+            "bg_interaction_primary_hover": "#FFFFFF",
+            "bg_interaction_primary_press": "#D6D6D2",
+            "bg_interaction_primary_selected": "#EDEDED",
+            "bg_interaction_secondary_default": "#EDEDED0F",
+            "bg_interaction_secondary_hover": "#EDEDED1A",
+            "bg_interaction_secondary_press": "#EDEDED26",
+            "bg_interaction_secondary_selected": "#343430",
+            "bg_interaction_tertiary_hover": "#EDEDED0A",
+            "bg_interaction_tertiary_press": "#EDEDED14",
+            "bg_interaction_tertiary_selected": "#2E2E2B",
+            "bg_status_blue": "#38330F",
+            "border_accent": "#FFFA00",
+            "border_default": "#EDEDED24",
+            "border_heavy": "#EDEDEDD9",
+            "border_light": "#EDEDED12",
+            "icon_default_accent": "#FFFA00",
+            "icon_interaction_accent_accent": "#FFFA00",
+            "icon_default_inverted": "#161616",
+            "icon_default_primary": "#EDEDED",
+            "icon_default_secondary": "#A3A3A3",
+            "icon_default_tertiary": "#8C8C86",
+            "text_default_accent": "#FFFA00",
+            "text_default_inverted": "#161616",
+            "text_default_primary": "#EDEDED",
+            "text_default_secondary": "#A3A3A3",
+            "text_default_tertiary": "#8C8C86",
+            "text_label_accent_default": "#FFFA00",
+            "text_label_accent_hover": "#FFFF5C",
+            "text_label_accent_inactive": "#6E6A33",
+            "text_label_accent_press": "#E6E000",
+            "utility_scrollbar": "#EDEDED4D"
+          },
+          "code": {
+            "default": "#EDEDED",
+            "muted": "#8A8A84",
+            "comment": "#8A8A84",
+            "keyword": "#FFD24A",
+            "string": "#8FD3A8",
+            "function": "#8FB8FF",
+            "type": "#E8B778",
+            "property": "#F0A08E",
+            "number": "#7FD3D8"
+          },
+          "backdrop": {
+            "base": "#191919",
+            "glowPrimary": "#242424",
+            "glowSecondary": "#1F2018"
+          }
+        }
+      },
+      "recipe": {
+        "elevation": "flat",
+        "shape": {
+          "controlRadius": 0,
+          "surfaceRadius": 0,
+          "composerRadius": 0,
+          "messageRadius": 0
+        }
+      },
+      "fonts": {
+        "ui": {
+          "font": "saira"
+        },
+        "code": {
+          "families": [
+            "Cascadia Mono",
+            "Consolas",
+            "SFMono-Regular",
+            "monospace"
+          ]
+        }
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "id": "saira",
+      "family": "Saira",
+      "label": "Saira 宽体",
+      "files": [
+        {
+          "path": "fonts/Saira.ttf",
+          "weight": "100 900"
+        }
+      ],
+      "fallback": [
+        "Microsoft YaHei",
+        "PingFang SC",
+        "Noto Sans SC",
+        "sans-serif"
+      ]
+    }
+  ],
+  "wallpapers": [
+    {
+      "id": "endfield-paper",
+      "label": "终末地 · 纸面",
+      "description": "纸面底、两角流动等高线与底部斜线带，配浅色主题。",
+      "image": "wallpapers/endfield-paper.png",
+      "defaults": {
+        "blur": 0,
+        "dim": 0,
+        "readingSurfaceOpacity": 72
+      }
+    },
+    {
+      "id": "endfield-ink",
+      "label": "终末地 · 墨色",
+      "description": "墨色底与淡等高线，配深色主题。",
+      "image": "wallpapers/endfield-ink.png",
+      "defaults": {
+        "blur": 0,
+        "dim": 0,
+        "readingSurfaceOpacity": 72
+      }
+    }
+  ],
+  "pages": [
+    {
+      "slot": "boot",
+      "entry": "pages/boot/index.html",
+      "label": "终末地启动页"
+    }
+  ],
+  "settings": []
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "endfield-skin",
+  "displayName": "终末地 UI 皮肤",
+  "version": "1.0.0",
+  "description": "终末地风味的纸墨界面皮肤：明暗双主题、Saira 字体、两套等高线壁纸与启动页。",
+  "author": "RoderickEzreal",
+  "icon": "icon.png",
+  "darkIcon": "icon-dark.png",
+  "category": "Design & Sites",
+  "exampleQueries": [
+    "打开终末地 UI 皮肤设置",
+    "把 MiniMax Code 换成终末地风格皮肤"
+  ],
+  "apps": [],
+  "mcpServers": [],
+  "skills": [],
+  "appearance": "appearance/appearance.json"
+}
