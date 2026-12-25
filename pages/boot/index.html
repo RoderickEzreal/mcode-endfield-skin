@@ -15,9 +15,17 @@
         font-display: block;
       }
 
+      @font-face {
+        font-family: "Endfield Symbols";
+        src: url("./fonts/EndfieldSymbols.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+      }
+
       :root {
-        --ef-font-ui: "Saira Variable", "Saira", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
-        --ef-font-text: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+        --ef-font-ui: "Saira Variable", "Endfield Symbols", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "WenQuanYi Micro Hei", "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+        --ef-font-text: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "WenQuanYi Micro Hei", "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
         --boot-pad: clamp(1.25rem, 3.2vw, 2.75rem);
         --boot-wordmark: clamp(3.4rem, 12.5vw, 12.5rem);
       }

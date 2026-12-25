@@ -4,7 +4,7 @@
 纸面与墨色、单一强调色 `#FFFA00` 只做填充、直角细线、等高线底纹与 Saira 宽体拉丁字；不含任何游戏官方素材。
 
 - **主题**：`终末地 · 纸墨`（浅色 + 深色各一套，47 个颜色 token + 9 个代码高亮 token）
-- **字体**：`Saira 宽体`（Saira 可变字体，SIL OFL 1.1）
+- **字体**：`Saira 宽体（含符号备用）`——5 个字重（400/500/600/700/800）的 `Saira Endfield`，在 Saira 骨架上合并了 Noto Sans Symbols 2 / Noto Sans Symbols / Noto Sans Math / DejaVu Sans 的备用字形，共 9,676 个码位（箭头、几何符号、制表符、数学符号、媒体控制符号等）；中文与 Emoji 走扩充后的系统 fallback 链
 - **壁纸**：`终末地 · 纸面`、`终末地 · 墨色`（2560×1440）
 - **启动页**：`终末地启动页`
 
@@ -28,7 +28,7 @@
 
 ### 方式 A：下载 Release ZIP（推荐）
 
-1. 到 [Releases](../../releases) 下载 `endfield-skin-1.0.0.zip`
+1. 到 [Releases](../../releases) 下载 `endfield-skin-1.1.0.zip`
 2. 解压到 MiniMax Code 数据目录的 `plugins/` 下（默认 `~/.minimax/plugins/`，Windows 为 `C:\Users\<用户名>\.minimax\plugins\`）
 3. 确认最终路径为 `~/.minimax/plugins/endfield-skin/.minimax-plugin/plugin.json`
 4. 等待客户端自动扫描（或重启），在 **设置 → 插件 → 本地插件** 中看到「终末地 UI 皮肤」
@@ -51,7 +51,7 @@ git clone https://github.com/RoderickEzreal/mcode-endfield-skin.git ~/.minimax/p
 
 在面板里：
 
-1. **主题「终末地 · 纸墨」→ 应用**。明暗模式继续跟随你自己的「浅色 / 深色 / 跟随系统」；Saira 随主题生效，也可在字体区单独设为 UI / 代码字体。
+1. **主题「终末地 · 纸墨」→ 应用**。明暗模式继续跟随你自己的「浅色 / 深色 / 跟随系统」；Saira 随主题生效，也可在字体区单独设为 UI / 代码字体。**从 v1.0.0 升级到 v1.1.0 后，请在插件面板里重新点一次「应用」或重启客户端**，让新版字体家族（`Saira Endfield`）生效。
 2. **壁纸**：同一时间只有一张生效。
    - 浅色推荐「终末地 · 纸面」→ **用作壁纸**
    - 深色推荐「终末地 · 墨色」→ **用作壁纸**
@@ -89,8 +89,14 @@ git clone https://github.com/RoderickEzreal/mcode-endfield-skin.git ~/.minimax/p
 ├── .minimax-plugin/plugin.json        # 本地插件清单（name: endfield-skin）
 ├── appearance/appearance.json         # 主题 / 字体 / 壁纸 / 页面声明
 ├── fonts/
-│   ├── Saira.ttf                      # Saira 可变字体（wght 100–900, wdth 50–125）
-│   └── Saira-OFL.txt                  # SIL OFL 1.1
+│   ├── SairaEndfield-Regular.ttf      # 400（含备用符号字形）
+│   ├── SairaEndfield-Medium.ttf       # 500
+│   ├── SairaEndfield-SemiBold.ttf     # 600
+│   ├── SairaEndfield-Bold.ttf         # 700
+│   ├── SairaEndfield-ExtraBold.ttf    # 800
+│   ├── Saira-OFL.txt                  # Saira: SIL OFL 1.1
+│   ├── Noto-OFL.txt                   # Noto Sans Symbols 2 / Symbols / Math: SIL OFL 1.1
+│   └── DejaVu-LICENSE.txt             # DejaVu Sans: Bitstream Vera / DejaVu 许可
 ├── wallpapers/
 │   ├── endfield-paper.png             # 2560×1440 浅色壁纸（配纸面）
 │   └── endfield-ink.png               # 2560×1440 深色壁纸（配墨色）
@@ -98,7 +104,7 @@ git clone https://github.com/RoderickEzreal/mcode-endfield-skin.git ~/.minimax/p
 │   ├── index.html
 │   ├── endfield.css
 │   ├── contours/contour-a.svg, contour-b.svg
-│   └── fonts/Saira.ttf, Saira-OFL.txt
+│   └── fonts/                         # Saira.ttf（可变字体，保留宽体字形）+ EndfieldSymbols.ttf（符号备用）+ 许可证
 ├── icon.png / icon-dark.png           # 插件明暗图标
 ├── screenshots/                       # 文档截图
 ├── README.md
@@ -117,10 +123,26 @@ git clone https://github.com/RoderickEzreal/mcode-endfield-skin.git ~/.minimax/p
 - 安装 / 启用只作用于当前 MiniMax Code 桌面客户端；不写入或修改宿主设置文件，外观需你在插件面板里手动点击应用。
 - 启动页只在下次启动客户端时出现；按 `Esc` 可跳过，就绪后 30 秒宿主会强制继续。
 - 启动页已适配「减少动态效果」（`prefers-reduced-motion` 与 `getAppearance().reducedMotion`）。
+- 中文与 Emoji 没有并入字体文件（体积原因），由 fallback 链使用系统字体：`Microsoft YaHei UI / Microsoft YaHei / PingFang SC / Hiragino Sans GB / Noto Sans CJK SC / Noto Sans SC / Source Han Sans SC / WenQuanYi Micro Hei / Segoe UI Emoji / Apple Color Emoji / Noto Color Emoji`。本机 Windows 已实测中文与 Emoji 正常。
+- 符号备用字形合并进每个字重时使用的是各符号字体的 Regular 轮廓，因此在粗体文本里的符号/制表符不会随字重变粗。
+
+## 更新日志
+
+### v1.1.0
+
+- 修复：部分字符和符号没有被 Saira 覆盖（箭头、几何图形、制表符、数学符号、媒体控制键、`⎋` 等特殊符号）。
+- 将 Noto Sans Symbols 2、Noto Sans Symbols、Noto Sans Math、DejaVu Sans 的缺失字形合并进 `Saira Endfield` 5 个字重（400–800），码位覆盖从 661 增至 9,676。
+- 扩展 UI 字体与代码字体的 fallback 链（CJK / 符号 / Emoji 共 14 项）。
+- 启动页新增 `EndfieldSymbols.ttf` 符号备用字体，并保留 Saira 可变字体以维持宽体字标。
+
+### v1.0.0
+
+- 首次发布：主题「终末地 · 纸墨」（浅色 / 深色）、Saira 宽体字体、纸面 / 墨色壁纸（2560×1440）、终末地启动页。
 
 ## 致谢与许可
 
 - 设计规则、网页套件组件（`ef-*` 类、`endfield.css`）与等高线 SVG 来自 [endfield-ui skill](https://github.com/hhikr/endfield-ui-skill)（该 skill 声明其代码、模板、token 与规则可自由使用）。
 - Saira 字体：Copyright 2020 The Saira Project Authors，SIL Open Font License 1.1（见 `fonts/Saira-OFL.txt`）。
+- 备用符号字形：Noto Sans Symbols 2 / Noto Sans Symbols / Noto Sans Math，Copyright The Noto Project Authors，SIL Open Font License 1.1（见 `fonts/Noto-OFL.txt`）；DejaVu Sans，Bitstream Vera / DejaVu 许可（见 `fonts/DejaVu-LICENSE.txt`）。
 - 本仓库原创部分（主题配色映射、启动页、壁纸、文档）：**MIT**，见 [LICENSE](LICENSE)。
 - 仅借鉴工业纸墨风格的**结构与规则**，未使用任何游戏官方字体、标志、图标、立绘、截图或文案；与 Hypergryph / 鹰角网络及其关联公司无关。

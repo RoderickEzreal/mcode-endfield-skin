@@ -165,6 +165,16 @@
             "Cascadia Mono",
             "Consolas",
             "SFMono-Regular",
+            "Menlo",
+            "Monaco",
+            "DejaVu Sans Mono",
+            "Liberation Mono",
+            "Microsoft YaHei",
+            "PingFang SC",
+            "Noto Sans Mono CJK SC",
+            "Noto Sans CJK SC",
+            "Segoe UI Symbol",
+            "Segoe UI Emoji",
             "monospace"
           ]
         }
@@ -174,18 +184,44 @@
   "fonts": [
     {
       "id": "saira",
-      "family": "Saira",
-      "label": "Saira 宽体",
+      "family": "Saira Endfield",
+      "label": "Saira 宽体（含符号备用）",
       "files": [
         {
-          "path": "fonts/Saira.ttf",
-          "weight": "100 900"
+          "path": "fonts/SairaEndfield-Regular.ttf",
+          "weight": "400"
+        },
+        {
+          "path": "fonts/SairaEndfield-Medium.ttf",
+          "weight": "500"
+        },
+        {
+          "path": "fonts/SairaEndfield-SemiBold.ttf",
+          "weight": "600"
+        },
+        {
+          "path": "fonts/SairaEndfield-Bold.ttf",
+          "weight": "700"
+        },
+        {
+          "path": "fonts/SairaEndfield-ExtraBold.ttf",
+          "weight": "800"
         }
       ],
       "fallback": [
+        "Microsoft YaHei UI",
         "Microsoft YaHei",
         "PingFang SC",
+        "Hiragino Sans GB",
+        "Noto Sans CJK SC",
         "Noto Sans SC",
+        "Source Han Sans SC",
+        "WenQuanYi Micro Hei",
+        "Segoe UI Symbol",
+        "Apple Symbols",
+        "Segoe UI Emoji",
+        "Apple Color Emoji",
+        "Noto Color Emoji",
         "sans-serif"
       ]
     }

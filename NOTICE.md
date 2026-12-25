@@ -5,9 +5,35 @@ components listed below, which keep their own licenses and attribution:
 
 ## Saira font
 
-- Files: `fonts/Saira.ttf`, `fonts/Saira-OFL.txt`, `pages/boot/fonts/Saira.ttf`, `pages/boot/fonts/Saira-OFL.txt`
-- Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
+- Files:
+  - `fonts/SairaEndfield-Regular.ttf`, `fonts/SairaEndfield-Medium.ttf`, `fonts/SairaEndfield-SemiBold.ttf`, `fonts/SairaEndfield-Bold.ttf`, `fonts/SairaEndfield-ExtraBold.ttf` (derived instances with merged fallback glyphs)
+  - `pages/boot/fonts/Saira.ttf` (variable font) and `pages/boot/fonts/EndfieldSymbols.ttf` (merged Regular instance)
+- Source: Saira — Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
 - License: SIL Open Font License, Version 1.1 (full text in `fonts/Saira-OFL.txt`)
+- Changes: static instances were generated at weights 400/500/600/700/800, wdth pinned at 100,
+  and fallback glyphs (see below) were merged into each weight. The derivative family is named
+  "Saira Endfield".
+
+## Noto symbol fonts (merged fallback glyphs)
+
+- Source fonts:
+  - Noto Sans Symbols 2 — `NotoSansSymbols2-Regular.ttf`
+  - Noto Sans Symbols — `NotoSansSymbols-Regular.ttf`
+  - Noto Sans Math — `NotoSansMath-Regular.ttf`
+- Source: https://github.com/notofonts/noto-fonts
+- Copyright: The Noto Project Authors
+- License: SIL Open Font License, Version 1.1 (full text in `fonts/Noto-OFL.txt`)
+- Changes: subsets containing only codepoints missing from Saira were merged into the
+  "Saira Endfield" weights (scaled to 1000 units per em where needed).
+
+## DejaVu Sans font (merged fallback glyphs)
+
+- Source font: DejaVu Sans (`DejaVuSans.ttf`), as distributed with matplotlib
+- Source: https://dejavu-fonts.github.io/
+- Copyright / license: Bitstream Vera Fonts Copyright and DejaVu changes (full text in
+  `fonts/DejaVu-LICENSE.txt`)
+- Changes: a subset containing only codepoints missing from Saira and the Noto fonts was
+  scaled to 1000 units per em and merged into the "Saira Endfield" weights.
 
 ## endfield-ui skill components
 
