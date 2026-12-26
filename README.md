@@ -6,7 +6,7 @@
 - **主题**：`终末地 · 纸墨`（浅色 + 深色各一套，47 个颜色 token + 9 个代码高亮 token）
 - **字体**：`Saira 宽体（含符号备用）`——5 个字重（400/500/600/700/800）的 `Saira Endfield`，在 Saira 骨架上合并了 Noto Sans Symbols 2 / Noto Sans Symbols / Noto Sans Math / DejaVu Sans 的备用字形，共 9,676 个码位（箭头、几何符号、制表符、数学符号、媒体控制符号等）；中文与 Emoji 走扩充后的系统 fallback 链
 - **壁纸**：`终末地 · 纸面`、`终末地 · 墨色`（2560×1440）
-- **启动页**：`终末地启动页`
+- **启动页**：`终末地启动页`（长时间等待时会显示按 Esc 跳过的提示，并实时计数已等待秒数）
 
 ## 预览
 
@@ -28,7 +28,7 @@
 
 ### 方式 A：下载 Release ZIP（推荐）
 
-1. 到 [Releases](../../releases) 下载 `endfield-skin-1.1.0.zip`
+1. 到 [Releases](../../releases) 下载 `endfield-skin-1.1.1.zip`
 2. 解压到 MiniMax Code 数据目录的 `plugins/` 下（默认 `~/.minimax/plugins/`，Windows 为 `C:\Users\<用户名>\.minimax\plugins\`）
 3. 确认最终路径为 `~/.minimax/plugins/endfield-skin/.minimax-plugin/plugin.json`
 4. 等待客户端自动扫描（或重启），在 **设置 → 插件 → 本地插件** 中看到「终末地 UI 皮肤」
@@ -104,7 +104,7 @@ git clone https://github.com/RoderickEzreal/mcode-endfield-skin.git ~/.minimax/p
 │   ├── index.html
 │   ├── endfield.css
 │   ├── contours/contour-a.svg, contour-b.svg
-│   └── fonts/                         # Saira.ttf（可变字体，保留宽体字形）+ EndfieldSymbols.ttf（符号备用）+ 许可证
+│   └── fonts/                         # Saira.ttf（可变字体，保留宽体字形）+ Saira-OFL.txt
 ├── icon.png / icon-dark.png           # 插件明暗图标
 ├── screenshots/                       # 文档截图
 ├── README.md
@@ -123,10 +123,18 @@ git clone https://github.com/RoderickEzreal/mcode-endfield-skin.git ~/.minimax/p
 - 安装 / 启用只作用于当前 MiniMax Code 桌面客户端；不写入或修改宿主设置文件，外观需你在插件面板里手动点击应用。
 - 启动页只在下次启动客户端时出现；按 `Esc` 可跳过，就绪后 30 秒宿主会强制继续。
 - 启动页已适配「减少动态效果」（`prefers-reduced-motion` 与 `getAppearance().reducedMotion`）。
+- **启动页长时间停在「RUNTIME READY / 运行时就绪 55%」时：按一下 `Esc` 即可跳过启动页、直接进入主界面。** 这是宿主（MiniMax Code）的启动页协议在极少数情况下没收到主窗口渲染进程的「首帧就绪」信号所致（日志里可见 `[PluginBoot] progress stage=runtime-ready` 之后不再出现 `interface-rendered`，直到按 Esc 记录 `escape-before-ready`）。v1.1.1 起，等待超过 12 秒启动页会显示醒目提示并实时计数已等待秒数；若不希望再遇到，可在插件设置里关闭「用作开机画面」。
 - 中文与 Emoji 没有并入字体文件（体积原因），由 fallback 链使用系统字体：`Microsoft YaHei UI / Microsoft YaHei / PingFang SC / Hiragino Sans GB / Noto Sans CJK SC / Noto Sans SC / Source Han Sans SC / WenQuanYi Micro Hei / Segoe UI Emoji / Apple Color Emoji / Noto Color Emoji`。本机 Windows 已实测中文与 Emoji 正常。
 - 符号备用字形合并进每个字重时使用的是各符号字体的 Regular 轮廓，因此在粗体文本里的符号/制表符不会随字重变粗。
 
 ## 更新日志
+
+### v1.1.1
+
+- 启动页增加长时间等待提示：等待超过 12 秒仍未收到主界面就绪信号时，显示「按 Esc 跳过启动页，直接进入主界面」提示条；页脚实时显示「已等待 N 秒」。
+- 启动页移除未使用的 1.5 MB 符号备用字体（`EndfieldSymbols.ttf` 及其许可证副本），启动页字体只保留 Saira 可变字体，加载更轻。
+- 启动页字段分隔符由 `│` 改为 `/`（Saira 本身不含制表符字形，避免依赖系统字体）。
+- 定位到「启动页停在运行时就绪 55%」的触发条件：宿主未收到主窗口首帧就绪信号时，仅 `Esc` 能结束启动页；文档补充了说明与临时规避方式（关闭「用作开机画面」）。
 
 ### v1.1.0
 
