@@ -188,23 +188,23 @@
       "label": "Saira 宽体（含符号备用）",
       "files": [
         {
-          "path": "fonts/SairaEndfield-Regular.ttf",
+          "path": "fonts/SairaEndfield-Regular.woff2",
           "weight": "400"
         },
         {
-          "path": "fonts/SairaEndfield-Medium.ttf",
+          "path": "fonts/SairaEndfield-Medium.woff2",
           "weight": "500"
         },
         {
-          "path": "fonts/SairaEndfield-SemiBold.ttf",
+          "path": "fonts/SairaEndfield-SemiBold.woff2",
           "weight": "600"
         },
         {
-          "path": "fonts/SairaEndfield-Bold.ttf",
+          "path": "fonts/SairaEndfield-Bold.woff2",
           "weight": "700"
         },
         {
-          "path": "fonts/SairaEndfield-ExtraBold.ttf",
+          "path": "fonts/SairaEndfield-ExtraBold.woff2",
           "weight": "800"
         }
       ],
@@ -222,6 +222,8 @@
         "Segoe UI Emoji",
         "Apple Color Emoji",
         "Noto Color Emoji",
+        "Segoe UI",
+        "Arial",
         "sans-serif"
       ]
     }
@@ -231,7 +233,7 @@
       "id": "endfield-paper",
       "label": "终末地 · 纸面",
       "description": "纸面底、两角流动等高线与底部斜线带，配浅色主题。",
-      "image": "wallpapers/endfield-paper.png",
+      "image": "wallpapers/endfield-paper.webp",
       "defaults": {
         "blur": 0,
         "dim": 0,
@@ -242,7 +244,7 @@
       "id": "endfield-ink",
       "label": "终末地 · 墨色",
       "description": "墨色底与淡等高线，配深色主题。",
-      "image": "wallpapers/endfield-ink.png",
+      "image": "wallpapers/endfield-ink.webp",
       "defaults": {
         "blur": 0,
         "dim": 0,

@@ -6,8 +6,8 @@ components listed below, which keep their own licenses and attribution:
 ## Saira font
 
 - Files:
-  - `fonts/SairaEndfield-Regular.ttf`, `fonts/SairaEndfield-Medium.ttf`, `fonts/SairaEndfield-SemiBold.ttf`, `fonts/SairaEndfield-Bold.ttf`, `fonts/SairaEndfield-ExtraBold.ttf` (derived instances with merged fallback glyphs)
-  - `pages/boot/fonts/Saira.ttf` (variable font)
+  - `fonts/SairaEndfield-Regular.woff2`, `fonts/SairaEndfield-Medium.woff2`, `fonts/SairaEndfield-SemiBold.woff2`, `fonts/SairaEndfield-Bold.woff2`, `fonts/SairaEndfield-ExtraBold.woff2` (derived instances with merged fallback glyphs; WOFF2, subset to practical Unicode blocks since v1.2.0)
+  - `pages/boot/fonts/boot-saira.woff2` (variable font subset to ASCII + U+2014, WOFF2)
 - Source: Saira — Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
 - License: SIL Open Font License, Version 1.1 (full text in `fonts/Saira-OFL.txt`)
 - Changes: static instances were generated at weights 400/500/600/700/800, wdth pinned at 100,
